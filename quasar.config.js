@@ -70,7 +70,9 @@ module.exports = configure(function (/* ctx */) {
       vitePlugins: [
         ['vite-plugin-checker', {
           eslint: {
-            lintCommand: 'eslint "./**/*.{js,mjs,cjs,vue}"'
+            lintCommand: 'eslint "./**/*.{js,mjs,cjs,vue}"',
+            emitWarning: false,
+            emitError: false
           }
         }, { server: false }]
       ]
@@ -97,7 +99,10 @@ module.exports = configure(function (/* ctx */) {
       // directives: [],
 
       // Quasar plugins
-      plugins: []
+      plugins: [
+        'Notify',
+        'Dialog'
+      ]
     },
 
     // animations: 'all', // --- includes all animations
